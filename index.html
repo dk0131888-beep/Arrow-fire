@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b3bb1">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Tap Away Arrows</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ HOME SCREEN ============ -->
+  <section id="screen-home" class="screen active">
+    <div class="bg-deco" aria-hidden="true">
+      <span class="deco-arrow a1"></span>
+      <span class="deco-arrow a2"></span>
+      <span class="deco-arrow a3"></span>
+      <span class="deco-arrow a4"></span>
+      <span class="deco-arrow a5"></span>
+      <span class="deco-arrow a6"></span>
+      <span class="bubble b1"></span>
+      <span class="bubble b2"></span>
+      <span class="bubble b3"></span>
+    </div>
+    <div class="home-inner">
+      <div class="logo-badge">
+        <svg viewBox="0 0 64 64" width="72" height="72" aria-hidden="true">
+          <rect x="6" y="26" width="36" height="12" rx="6" fill="#ffffff"/>
+          <polygon points="40,18 60,32 40,46" fill="#ffd94d"/>
+        </svg>
+      </div>
+      <h1 class="game-title">TAP AWAY<br><span>ARROWS</span></h1>
+      <p class="tagline">Train your brain, clear the board!</p>
+      <div class="home-stats">
+        <div class="stat-chip"><span class="coin-ic"></span><span id="stat-coins">0</span></div>
+        <div class="stat-chip"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8Z" fill="#ffd94d" stroke="#c79a00" stroke-width="1"/></svg><span id="stat-stars">0</span></div>
+      </div>
+      <div class="home-buttons">
+        <button id="btn-play" class="btn btn-primary btn-big">
+          <svg viewBox="0 0 24 24" width="26" height="26"><polygon points="7,4 21,12 7,20" fill="currentColor"/></svg>
+          <span>PLAY</span>
+        </button>
+        <div class="home-row">
+          <button id="btn-levels" class="btn btn-secondary">
+            <svg viewBox="0 0 24 24" width="20" height="20"><rect x="3" y="3" width="8" height="8" rx="2" fill="currentColor"/><rect x="13" y="3" width="8" height="8" rx="2" fill="currentColor" opacity=".55"/><rect x="3" y="13" width="8" height="8" rx="2" fill="currentColor" opacity=".55"/><rect x="13" y="13" width="8" height="8" rx="2" fill="currentColor"/></svg>
+            <span>WORLD MAP</span>
+          </button>
+          <button id="btn-daily" class="btn btn-secondary">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M21 8h-5.2l1.4-1.4a2.4 2.4 0 1 0-3.4-3.4L12 5.4l-1.8-2.2a2.4 2.4 0 1 0-3.4 3.4L8.2 8H3a1 1 0 0 0-1 1v3c0 .6.4 1 1 1h8V8h2v5h8c.6 0 1-.4 1-1V9c0-.6-.4-1-1-1ZM4 14.5V20a2 2 0 0 0 2 2h5v-7.5H4Zm9 7.5h5a2 2 0 0 0 2-2v-5.5h-7V22Z"/></svg>
+            <span>DAILY REWARDS</span>
+            <span class="daily-dot" id="daily-dot"></span>
+          </button>
+        </div>
+        <button id="btn-settings" class="btn btn-secondary">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M19.4 13a7.6 7.6 0 0 0 .1-1 7.6 7.6 0 0 0-.1-1l2.1-1.6a.5.5 0 0 0 .1-.7l-2-3.4a.5.5 0 0 0-.6-.2l-2.5 1a7.7 7.7 0 0 0-1.7-1l-.4-2.6a.5.5 0 0 0-.5-.5h-4a.5.5 0 0 0-.5.4L9 4.1a7.7 7.7 0 0 0-1.7 1l-2.5-1a.5.5 0 0 0-.6.2l-2 3.4a.5.5 0 0 0 .1.7L4.6 10a7.6 7.6 0 0 0 0 2l-2.1 1.6a.5.5 0 0 0-.1.7l2 3.4c.1.2.4.3.6.2l2.5-1a7.7 7.7 0 0 0 1.7 1l.4 2.6c0 .3.2.5.5.5h4c.3 0 .5-.2.5-.4l.4-2.6a7.7 7.7 0 0 0 1.7-1l2.5 1c.2.1.5 0 .6-.2l2-3.4a.5.5 0 0 0-.1-.7L19.4 13ZM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7Z"/></svg>
+          <span>SETTINGS</span>
+        </button>
+      </div>
+      <div class="home-progress" id="home-progress">Levels completed: 0 / 500</div>
+    </div>
+  </section>
+
+  <!-- ============ WORLD MAP SCREEN ============ -->
+  <section id="screen-worlds" class="screen">
+    <header class="bar">
+      <button id="btn-worlds-back" class="icon-btn" aria-label="Back">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M15.5 4 7.5 12l8 8 1.8-1.8L11.1 12l6.2-6.2Z"/></svg>
+      </button>
+      <h2 class="bar-title">WORLD MAP</h2>
+      <span class="bar-chip"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8Z" fill="#ffd94d" stroke="#c79a00" stroke-width="1"/></svg><span id="bar-stars">0</span></span>
+    </header>
+    <div id="worlds-scroll">
+      <div id="worlds-list"></div>
+    </div>
+  </section>
+
+  <!-- ============ SETTINGS MODAL ============ -->
+  <div id="modal-settings" class="overlay">
+    <div class="panel">
+      <h2 class="panel-title">SETTINGS</h2>
+      <button id="btn-sound-toggle-settings" class="row-btn" data-sound="on">
+        <span class="row-icon" id="icon-sound-settings"></span>
+        <span class="row-label">Sound</span>
+        <span class="switch" id="switch-sound-settings"><span class="knob"></span></span>
+      </button>
+      <button id="btn-reset-progress" class="row-btn">
+        <span class="row-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7Z"/></svg></span>
+        <span class="row-label">Reset progress</span>
+        <span class="row-hint">clears all</span>
+      </button>
+      <button id="btn-close-settings" class="btn btn-primary">CLOSE</button>
+    </div>
+  </div>
+
+  <!-- ============ LEVEL SELECT SCREEN ============ -->
+  <section id="screen-levels" class="screen">
+    <header class="bar">
+      <button id="btn-back-home" class="icon-btn" aria-label="Back">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M15.5 4 7.5 12l8 8 1.8-1.8L11.1 12l6.2-6.2Z"/></svg>
+      </button>
+      <h2 class="bar-title" id="levels-title">SELECT LEVEL</h2>
+      <span class="bar-spacer"></span>
+    </header>
+    <div class="levels-legend">
+      <span class="chip chip-easy">Easy</span>
+      <span class="chip chip-normal">Normal</span>
+      <span class="chip chip-hard">Hard</span>
+      <span class="chip chip-expert">Expert</span>
+    </div>
+    <div id="levels-scroll">
+      <div id="levels-grid"></div>
+    </div>
+    <div class="levels-footer">
+      <button id="btn-start-level" class="btn btn-primary btn-big" disabled>
+        <svg viewBox="0 0 24 24" width="24" height="24"><polygon points="7,4 21,12 7,20" fill="currentColor"/></svg>
+        <span>START</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ GAME SCREEN ============ -->
+  <section id="screen-game" class="screen">
+    <header class="hud">
+      <div class="hud-row">
+        <button id="btn-pause" class="icon-btn" aria-label="Pause">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1.5"/><rect x="14" y="4" width="4" height="16" rx="1.5"/></svg>
+        </button>
+        <div class="hud-level">LEVEL <span id="hud-level-num">1</span></div>
+        <div class="hud-diff" id="hud-diff">EASY</div>
+      </div>
+      <div class="hud-row hud-row2">
+        <div class="hearts" id="hearts" aria-label="Lives"></div>
+        <div class="arrows-left">
+          <span class="mini-arrow"></span>
+          <span id="hud-arrows">0</span>
+          <span class="arrows-label">left</span>
+        </div>
+      </div>
+    </header>
+    <div id="board-wrap">
+      <div id="board" class="board"></div>
+    </div>
+    <footer class="game-actions">
+      <button id="btn-hint" class="fab" aria-label="Hint">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2ZM9.5 18h5v1.5a1.5 1.5 0 0 1-1.5 1.5h-2a1.5 1.5 0 0 1-1.5-1.5V18Z"/></svg>
+        <span class="badge" id="hint-count">3</span>
+      </button>
+      <button id="btn-restart" class="fab" aria-label="Restart">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7Z"/></svg>
+      </button>
+    </footer>
+  </section>
+
+  <!-- ============ PAUSE OVERLAY ============ -->
+  <div id="overlay-pause" class="overlay">
+    <div class="panel">
+      <h2 class="panel-title">PAUSED</h2>
+      <button id="btn-resume" class="btn btn-primary btn-big">RESUME</button>
+      <button id="btn-sound-toggle-pause" class="row-btn" data-sound="on">
+        <span class="row-icon" id="icon-sound-pause"></span>
+        <span class="row-label">Sound</span>
+        <span class="switch" id="switch-sound-pause"><span class="knob"></span></span>
+      </button>
+      <button id="btn-pause-restart" class="row-btn">
+        <span class="row-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7Z"/></svg></span>
+        <span class="row-label">Restart level</span>
+      </button>
+      <button id="btn-pause-menu" class="row-btn">
+        <span class="row-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 3 2 12h3v8h6v-5h2v5h6v-8h3L12 3Z"/></svg></span>
+        <span class="row-label">Main menu</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ============ LEVEL FAILED OVERLAY ============ -->
+  <div id="overlay-failed" class="overlay">
+    <div class="panel">
+      <div class="fail-face">
+        <svg viewBox="0 0 64 64" width="70" height="70"><circle cx="32" cy="32" r="28" fill="#ff5e6c"/><circle cx="23" cy="26" r="4" fill="#7a1220"/><circle cx="41" cy="26" r="4" fill="#7a1220"/><path d="M22 42c3-4 6 4 10 0s6 4 10 0" stroke="#7a1220" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>
+      </div>
+      <h2 class="panel-title">OUT OF LIVES!</h2>
+      <p class="panel-sub">A blocked arrow costs a heart.<br>Think before you tap!</p>
+      <button id="btn-retry" class="btn btn-primary btn-big">TRY AGAIN</button>
+      <button id="btn-failed-menu" class="btn btn-ghost">MAIN MENU</button>
+    </div>
+  </div>
+
+  <!-- ============ LEVEL COMPLETED OVERLAY ============ -->
+  <div id="overlay-complete" class="overlay">
+    <div id="confetti-container"></div>
+    <div class="panel panel-complete">
+      <div class="complete-stars">
+        <svg viewBox="0 0 24 24" width="34" height="34" class="star-item" id="win-star-1"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8Z" fill="#ffd94d" stroke="#c79a00" stroke-width="1"/></svg>
+        <svg viewBox="0 0 24 24" width="46" height="46" class="star-item" id="win-star-2"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8Z" fill="#ffd94d" stroke="#c79a00" stroke-width="1"/></svg>
+        <svg viewBox="0 0 24 24" width="34" height="34" class="star-item" id="win-star-3"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8Z" fill="#ffd94d" stroke="#c79a00" stroke-width="1"/></svg>
+      </div>
+      <h2 class="panel-title complete-title">LEVEL COMPLETED!</h2>
+      <p class="panel-sub" id="complete-sub">Great job!</p>
+      <div class="preview-wrap">
+        <div class="preview-label">Your puzzle</div>
+        <div id="mini-preview" class="mini-board"></div>
+      </div>
+      <button id="btn-next-level" class="btn btn-primary btn-big">NEXT LEVEL</button>
+      <button id="btn-complete-menu" class="btn btn-ghost">MAIN MENU</button>
+    </div>
+  </div>
+
+  <!-- ============ DAILY REWARDS OVERLAY ============ -->
+  <div id="overlay-daily" class="overlay">
+    <div class="panel panel-daily">
+      <h2 class="panel-title">DAILY REWARDS</h2>
+      <p class="panel-sub">Log in every day — the rewards keep growing!<br>Miss a day and the streak resets.</p>
+      <div id="daily-calendar"></div>
+      <div class="coin-balance"><span class="coin-ic"></span><span id="daily-coins">0</span> coins</div>
+      <button id="btn-claim-daily" class="btn btn-primary btn-big">CLAIM</button>
+      <button id="btn-daily-close" class="btn btn-ghost">CLOSE</button>
+    </div>
+  </div>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
